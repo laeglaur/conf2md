@@ -429,7 +429,7 @@ def convert(src_dir: str, dst_dir: str, *, space_prefix: str | None = None):
 
 def main():
     parser = argparse.ArgumentParser(
-        prog="confluence-to-markdown",
+        prog="conf2md",
         description="Convert a Confluence HTML space export to clean Markdown.",
     )
     parser.add_argument("src", help="Path to the unzipped Confluence HTML export directory")

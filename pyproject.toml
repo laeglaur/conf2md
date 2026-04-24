@@ -3,7 +3,7 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "confluence-to-markdown"
+name = "conf2md"
 version = "0.1.0"
 description = "Convert a Confluence HTML space export into a clean Markdown tree"
 readme = "README.md"
@@ -26,11 +26,11 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yandan/confluence-to-markdown"
-Issues = "https://github.com/yandan/confluence-to-markdown/issues"
+Homepage = "https://github.com/yandan/conf2md"
+Issues = "https://github.com/yandan/conf2md/issues"
 
 [project.scripts]
-confluence-to-markdown = "confluence_to_md:main"
+conf2md = "confluence_to_md:main"
 
 [tool.setuptools]
 py-modules = ["confluence_to_md"]

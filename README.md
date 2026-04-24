@@ -1,4 +1,4 @@
-# confluence-to-markdown
+# conf2md
 
 Convert a Confluence HTML space export into a clean, well-structured Markdown tree — with proper hierarchy, tables, code blocks, images, and more.
 
@@ -23,32 +23,58 @@ Confluence's built-in "Export to PDF/Word" is lossy. Its HTML space export prese
 ## Installation
 
 ```bash
-pip install confluence-to-markdown
+pip install conf2md
 ```
 
 You also need [pandoc](https://pandoc.org/installing.html) installed and on your PATH.
+
+## Quick start
+
+```bash
+conf2md /path/to/confluence-export
+```
+
+That's it. Output goes to `<src>_markdown/` by default.
+
+## Usage
+
+```bash
+# Custom output directory
+conf2md /path/to/confluence-export -o /path/to/output
+
+# Strip a space/user prefix from page titles and paths
+conf2md /path/to/confluence-export --space-prefix "Team Name"
+```
 
 > **Or run directly without installing:**
 > ```bash
 > python confluence_to_md.py /path/to/confluence-export
 > ```
 
-## Usage
+## Example
+
+The [`example/`](./example) directory contains a minimal Confluence HTML export you can try immediately:
 
 ```bash
-# Basic — output goes to <src>_markdown/
-confluence-to-markdown /path/to/confluence-export
+conf2md example -o example_output
+```
 
-# Custom output directory
-confluence-to-markdown /path/to/confluence-export -o /path/to/output
+This converts two sample pages (with a table, code block, info/warning macros, expand block, emoticons, and an image) into Markdown. Check `example_output/` for the result:
 
-# Strip a space/user prefix from page titles and paths
-confluence-to-markdown /path/to/confluence-export --space-prefix "Team Name"
+```
+example_output/
+├── Home.md
+├── Home/
+│   └── Meeting_Notes.md
+└── _images/
+    └── attachments/
+        └── 100001/
+            └── demo.png
 ```
 
 ### Input: Confluence HTML space export
 
-To get the export:
+To get the export from your own space:
 1. Go to your Confluence space → **Space Settings** → **Export Space**
 2. Choose **HTML** export
 3. Unzip the downloaded archive — that directory is your `<src>`
