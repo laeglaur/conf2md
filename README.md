@@ -20,22 +20,30 @@ Confluence's built-in "Export to PDF/Word" is lossy. Its HTML space export prese
 - **Color & highlight** — Preserves `<span style="color:...">` and background-color annotations
 - **Attachment cleanup** — Strips the attachment list that Confluence appends to every page
 
-## Requirements
+## Installation
 
-- Python 3.8+
-- [pandoc](https://pandoc.org/installing.html) (must be on PATH)
+```bash
+pip install confluence-to-markdown
+```
+
+You also need [pandoc](https://pandoc.org/installing.html) installed and on your PATH.
+
+> **Or run directly without installing:**
+> ```bash
+> python confluence_to_md.py /path/to/confluence-export
+> ```
 
 ## Usage
 
 ```bash
 # Basic — output goes to <src>_markdown/
-python confluence_to_md.py /path/to/confluence-export
+confluence-to-markdown /path/to/confluence-export
 
 # Custom output directory
-python confluence_to_md.py /path/to/confluence-export -o /path/to/output
+confluence-to-markdown /path/to/confluence-export -o /path/to/output
 
 # Strip a space/user prefix from page titles and paths
-python confluence_to_md.py /path/to/confluence-export --space-prefix "Team Name"
+confluence-to-markdown /path/to/confluence-export --space-prefix "Team Name"
 ```
 
 ### Input: Confluence HTML space export
